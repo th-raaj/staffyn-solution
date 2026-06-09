@@ -1,103 +1,110 @@
-import Image from "next/image";
+import Hero from "@/components/Hero";
+import Services from "@/components/Services";
+import Process from "@/components/Process";
+import Industries from "@/components/Industries";
+import Testimonials from "@/components/Testimonials";
+import ContactForm from "@/components/ContactForm";
+import { TRUSTED_PARTNER_CONTENT, WHY_CHOOSE_US } from "@/lib/constants";
+import { ShieldCheck, CheckCircle } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="flex flex-col gap-0 w-full overflow-x-hidden">
+      {/* 1. Hero Section */}
+      <Hero />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* 2. Trusted Strategic Partner & Stats Section */}
+      <section className="py-20 bg-white border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 flex flex-col gap-4">
+              <span className="text-xs font-bold uppercase tracking-widest text-primary">Strategic Talent Partner</span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-secondary tracking-tight">
+                {TRUSTED_PARTNER_CONTENT.title}
+              </h2>
+              <p className="text-slate-650 text-base leading-relaxed">
+                {TRUSTED_PARTNER_CONTENT.description}
+              </p>
+              <div className="flex items-center gap-3 mt-2 text-slate-500 font-semibold text-sm">
+                <ShieldCheck className="w-5 h-5 text-accent" />
+                <span>Fully Compliant & Insured Placement Squads</span>
+              </div>
+            </div>
+            
+            {/* Stats Cards */}
+            <div className="lg:col-span-6 grid grid-cols-2 gap-6">
+              {TRUSTED_PARTNER_CONTENT.stats.map((stat) => (
+                <div key={stat.label} className="bg-slate-50 border border-slate-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                  <div className="text-3xl font-extrabold text-primary mb-2 flex items-center gap-1">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wide leading-tight">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* 3. Services Section */}
+      <Services />
+
+      {/* 4. Hiring Process Section */}
+      <Process />
+
+      {/* 5. Industries Served Section */}
+      <Industries />
+
+      {/* 6. Why Choose Staffyn Section */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16 flex flex-col gap-4">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">Our Strengths</span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-secondary tracking-tight">
+              Why Strategic Leaders Choose Staffyn
+            </h2>
+            <p className="text-slate-600 text-base leading-relaxed">
+              We reject the volume-heavy CV spam approach. We focus on highly-qualified, technical alignment that makes hiring a breeze.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {WHY_CHOOSE_US.map((point) => (
+              <div key={point.title} className="p-6 border border-slate-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow flex gap-4">
+                <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <CheckCircle className="w-5 h-5" />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <h3 className="text-base font-bold text-secondary">{point.title}</h3>
+                  <p className="text-slate-550 text-xs leading-relaxed">{point.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Testimonials Section */}
+      <Testimonials />
+
+      {/* 8. Contact Form Section */}
+      <section id="contact-section" className="py-24 bg-slate-50 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-12 flex flex-col gap-4">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">Get in Touch</span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-secondary tracking-tight">
+              Launch Your Next Technical Sourcing Phase
+            </h2>
+            <p className="text-slate-600 text-sm leading-relaxed">
+              Outline your talent needs below. Our sourcing experts will schedule a call to detail candidates in your tech stack.
+            </p>
+          </div>
+
+          <ContactForm />
+        </div>
+      </section>
     </div>
   );
 }
